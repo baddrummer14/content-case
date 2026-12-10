@@ -1,0 +1,672 @@
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Контент для Dummy Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+/* Слайды как экраны лаборатории: графитовая арена, металлические борта, жёлтые игровые плашки. Медиа слева, текст справа, персонаж всегда в свободном углу. */
+:root{
+  --bg:#15161d; --panel:#21232d; --panel2:#2b2e3a; --line:#3a3e4d;
+  --fg:#eceef4; --mute:#9aa0b3; --orange:#ff8a1f; --yellow:#ffc21a; --red:#ff4d5e; --green:#4ade80;
+  --display:"Russo One","Arial Black",system-ui,sans-serif; --body:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:radial-gradient(circle at 50% 40%,#1c1e27 0,#15161d 70%);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.5;overflow:hidden}
+a{color:var(--yellow)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.arena{position:fixed;inset:0;pointer-events:none;z-index:0}
+.arena .rail{position:absolute;background:linear-gradient(#3b3f4f,#2a2d39);box-shadow:inset 0 2px 0 #4c5163,inset 0 -2px 0 #1b1d25}
+.arena .rail.t{left:0;right:0;top:0;height:10px}.arena .rail.b{left:0;right:0;bottom:0;height:10px}
+.arena .rail.l{top:0;bottom:0;left:0;width:10px}.arena .rail.r{top:0;bottom:0;right:0;width:10px}
+.arena .rivets{position:absolute;left:30px;right:30px;height:6px;background:radial-gradient(circle,#6b7186 0 2px,transparent 2.5px) 0 0/48px 6px repeat-x}
+.arena .rivets.t{top:20px}.arena .rivets.b{bottom:20px}
+.arena .glow{position:absolute;left:12%;right:12%;height:3px;background:linear-gradient(90deg,transparent,var(--orange),transparent)}.arena .glow.t{top:10px}.arena .glow.b{bottom:10px}
+.arena .csaw{position:absolute;width:clamp(60px,7vw,100px);animation:spin 2.6s linear infinite;opacity:.85}
+.arena .csaw.a{top:-38px;left:-38px}.arena .csaw.b{bottom:-38px;right:-38px;animation-duration:2s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.deck{position:fixed;inset:0;overflow:hidden;z-index:2}
+.slide{position:absolute;inset:0;overflow-y:auto;padding-block:calc(env(safe-area-inset-top,0px) + 64px) calc(env(safe-area-inset-bottom,0px) + 210px);
+  padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));
+  opacity:0;visibility:hidden;transform:translateX(30px);transition:opacity .35s,transform .35s,visibility .35s}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:20px;min-height:100%;justify-content:center}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;letter-spacing:.01em}
+h1{font-size:clamp(34px,6vw,70px);line-height:1.02;text-transform:uppercase}
+h2{font-size:clamp(25px,3.4vw,42px);line-height:1.1}
+h3{font-size:20px}
+p{margin:0;max-width:68ch}
+.eyebrow{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.lead{font-size:clamp(17px,1.9vw,21px)}
+.mute{color:var(--mute)}.yellow{color:var(--yellow)}
+.chip{display:inline-block;background:var(--yellow);color:#1a1300;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:8px;align-self:flex-start}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.g5{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start}
+@media (max-width:760px){.split{grid-template-columns:1fr}}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card.hot{border-color:var(--orange)}.card.bad{border-color:var(--red)}
+.num{font-family:var(--display);font-size:clamp(26px,3.2vw,38px);color:var(--yellow);line-height:1;font-variant-numeric:tabular-nums}
+ul.saws{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+ul.saws li{position:relative;padding-left:32px}
+ul.saws li::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;background:url(media/saw.svg) center/contain no-repeat;animation:spin 2.4s linear infinite}
+.src{font-size:13px;color:var(--mute)}.src a{color:var(--mute)}
+video{max-width:100%;border-radius:12px;display:block;background:#000}
+video.ref{max-height:58vh;width:auto;margin:0 auto}
+/* пошаговое появление */
+.step{opacity:0;transform:translateY(-14px);transition:opacity .45s,transform .45s cubic-bezier(.2,1.4,.4,1)}
+.step.in{opacity:1;transform:none}
+.hint{font-size:13px;color:var(--mute)}
+.hint.blink{animation:hintb 1.6s ease-in-out infinite}@keyframes hintb{50%{color:var(--yellow);text-shadow:0 0 12px rgba(255,194,26,.6)}}
+.eyebrow.big{display:inline-block;font-family:var(--display);font-size:clamp(22px,2.8vw,34px);letter-spacing:.06em;background:var(--orange);color:#1a1300;padding:6px 16px;border-radius:12px;max-width:100%}
+.eyebrow.big.typing::after{content:"▌";animation:hintb 1s steps(1) infinite}
+/* верх */
+.hud{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;
+  padding:calc(env(safe-area-inset-top,0px) + 18px) max(30px,calc(env(safe-area-inset-right,0px) + 30px)) 0 max(30px,calc(env(safe-area-inset-left,0px) + 30px));pointer-events:none}
+.hud .brand{font-family:var(--display);font-size:14px;letter-spacing:.06em;color:var(--mute)}
+.sawcount{display:flex;align-items:center;gap:8px;background:var(--panel2);border:2px solid var(--line);border-radius:12px;padding:6px 12px;font-family:var(--display);font-variant-numeric:tabular-nums}
+.sawcount img{width:26px;animation:spin 1.4s linear infinite}
+.sawcount.bump{animation:bump .4s}@keyframes bump{50%{transform:scale(1.25)}}
+/* низ */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:6;display:flex;align-items:center;justify-content:center;gap:14px;
+  padding:0 max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 22px) max(16px,env(safe-area-inset-left,0px));pointer-events:none}
+.nav button{pointer-events:auto;font-family:var(--display);font-size:16px;background:var(--yellow);color:#1a1300;border:0;border-radius:12px;padding:10px 18px;cursor:pointer}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav .pg{font-variant-numeric:tabular-nums;color:var(--mute);min-width:64px;text-align:center}
+.bar{position:fixed;left:0;bottom:0;height:4px;background:var(--orange);z-index:7;transition:width .35s}
+/* нижний борт арены: персонажи стоят за ним, под ним кнопки */
+.floor{position:fixed;left:0;right:0;bottom:0;height:calc(env(safe-area-inset-bottom,0px) + 74px);z-index:5;
+  background:radial-gradient(circle,#6b7186 0 2px,transparent 2.5px) 30px 14px/48px 6px repeat-x,linear-gradient(#3e4253,#262833 60%,#1c1e26);
+  border-top:4px solid var(--orange);box-shadow:0 -6px 16px rgba(0,0,0,.45)}
+.pop{bottom:calc(env(safe-area-inset-bottom,0px) + 60px)!important}
+.pop.right img{margin-bottom:-26px}
+/* персонаж в свободном месте слайда */
+.spot{min-height:190px;display:flex;align-items:flex-end}
+.pop.inslot{position:static!important;transform:none!important;opacity:0;transition:opacity .4s;max-width:100%}
+.pop.inslot.show{opacity:1}
+.pop.inslot img{margin-bottom:0!important}
+.pop.inslot .bubble{margin-bottom:24px}
+.fs{position:fixed;z-index:8;right:max(18px,calc(env(safe-area-inset-right,0px) + 18px));bottom:calc(env(safe-area-inset-bottom,0px) + 20px);font-family:var(--display);font-size:13px;background:var(--panel2);color:var(--fg);border:2px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+/* персонаж: выезжает и остаётся */
+.pop{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 68px);z-index:4;display:flex;align-items:flex-end;pointer-events:none;transition:transform .55s cubic-bezier(.2,1.4,.4,1);max-width:min(600px,94vw)}
+.pop.left{left:max(26px,env(safe-area-inset-left,0px));transform:translateX(-140%)}
+.pop.right{right:0;transform:translateX(140%);flex-direction:row-reverse}
+.pop.show{transform:none}
+.pop img{height:clamp(120px,19vh,180px);filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.bubble{background:#373a47;border:2px solid #4a4e5e;border-radius:14px;padding:22px 16px 12px;position:relative;margin-bottom:34px;font-size:15px;max-width:360px}
+.bubble .who{position:absolute;top:-13px;left:14px}
+@media (max-width:640px){.pop img{height:96px}.bubble{font-size:13px;max-width:230px}}
+/* обложка */
+.coverrow{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.coverrow .bigsaw{width:clamp(80px,10vw,130px);animation:spin 2s linear infinite}
+.namebox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:rgba(33,35,45,.9);border:2px solid var(--line);border-radius:14px;padding:14px}
+.namebox input{background:#14151b;border:2px solid var(--line);color:var(--fg);border-radius:10px;padding:9px 12px;font:inherit;min-width:0;flex:1 1 180px}
+.btn{font-family:var(--display);background:var(--yellow);color:#1a1300;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;font-size:15px}
+.btn.ghost{background:transparent;color:var(--fg);border:2px solid var(--line)}
+/* цепочка */
+.chain{display:flex;flex-direction:column;align-items:center;gap:0}
+.link{width:min(440px,100%);cursor:pointer}
+.link .card{transition:transform .2s}.link:hover .card{transform:scale(1.02)}
+.rod{width:10px;height:34px;background:repeating-linear-gradient(#6b7186 0 6px,#3b3f4f 6px 12px);border-radius:4px}
+/* слайд 2: цепочка по кругу 2×2 (вправо, вниз, влево) */
+@media (min-width:761px){
+#chain2{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);grid-template-rows:auto 30px auto;align-items:stretch;justify-items:stretch}
+#chain2 .link{width:auto}#chain2 .link .card{height:100%}
+#chain2>:nth-child(1){grid-area:1/1}
+#chain2>:nth-child(2){grid-area:1/2;width:40px;height:10px;align-self:center;background:repeating-linear-gradient(90deg,#6b7186 0 6px,#3b3f4f 6px 12px)}
+#chain2>:nth-child(3){grid-area:1/3}
+#chain2>:nth-child(4){grid-area:2/3;justify-self:center}
+#chain2>:nth-child(5){grid-area:3/3}
+#chain2>:nth-child(6){grid-area:3/2;width:40px;height:10px;align-self:center;background:repeating-linear-gradient(90deg,#6b7186 0 6px,#3b3f4f 6px 12px)}
+#chain2>:nth-child(7){grid-area:3/1}
+#chain2 .step:nth-child(3){transform:translateX(-30px)}
+#chain2 .step:nth-child(5){transform:translateY(-30px)}
+#chain2 .step:nth-child(7){transform:translateX(30px)}
+#chain2 .step.in{transform:none}
+}
+/* воронка */
+.funnel{display:flex;flex-direction:column;align-items:center;gap:0}
+.funnel .f{background:linear-gradient(90deg,var(--orange),var(--yellow));color:#1a1300;font-weight:800;text-align:center;border-radius:10px;padding:9px 8px;font-size:15px}
+/* волны */
+.rings{position:relative;height:300px;display:grid;place-items:center}
+.rings span{position:absolute;border:3px solid var(--orange);border-radius:50%;display:grid;place-items:start center;font-weight:800;font-size:13px;color:var(--yellow);padding-top:6px;transition:opacity .5s,transform .6s cubic-bezier(.2,1.4,.4,1);opacity:0;transform:scale(.4)}
+.rings span.in{opacity:1;transform:none}
+/* таблица */
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:560px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--orange);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--yellow);font-weight:700}
+/* комментарии как в Instagram */
+.ig{display:flex;gap:10px;background:#000;border-radius:12px;padding:10px 12px;font-size:14px;color:#f5f5f5}
+.ig .av{width:30px;height:30px;border-radius:9px;flex:none;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%);position:relative}
+.ig .av::before{content:"";position:absolute;inset:7px;border:2.5px solid #fff;border-radius:6px}
+.ig .av::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border:2.5px solid #fff;border-radius:50%;box-sizing:content-box;transform:translate(-1.5px,-1.5px)}
+.ig b{font-weight:700;margin-right:6px}.ig .tr{display:block;color:#a8a8a8;font-size:12px;margin-top:2px}
+.ig .likes{display:block;color:#a8a8a8;font-size:12px;margin-top:4px}
+/* ползунок */
+.slider{display:flex;flex-direction:column;gap:14px}
+input[type=range]{width:100%;accent-color:var(--orange)}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:13px;color:var(--mute);text-align:center}
+.steps4 b{display:block;color:var(--fg)}.steps4 .on b{color:var(--yellow)}
+.meter{height:14px;background:var(--panel2);border-radius:8px;overflow:hidden}
+.meter i{display:block;height:100%;transition:width .4s,background .4s}
+/* чан */
+.vatbox{position:relative}
+.vat{position:relative;height:150px;margin:0 40px;border:4px solid var(--orange);border-top:0;border-radius:0 0 40px 40px;background:linear-gradient(#1f2028,#2b1d12);overflow:hidden}
+.vatbox .vs{position:absolute;bottom:20px;width:70px;animation:spin 1.2s linear infinite}
+.vatbox .vs.l{left:0}.vatbox .vs.r{right:0;animation-direction:reverse}
+.drop{position:absolute;top:-34px;font-size:12px;font-weight:800;background:var(--yellow);color:#1a1300;border-radius:8px;padding:3px 8px;white-space:nowrap;opacity:0}
+.drop.fall{animation:fall 1.4s cubic-bezier(.35,.1,.3,1) forwards}
+@keyframes fall{0%{opacity:0;transform:translateY(0) rotate(0)}15%{opacity:1}80%{transform:translateY(var(--y)) rotate(var(--r))}90%{transform:translateY(calc(var(--y) - 8px)) rotate(var(--r))}100%{opacity:1;transform:translateY(var(--y)) rotate(var(--r))}}
+.copyout{width:100%;min-height:90px;background:#14151b;color:var(--fg);border:2px solid var(--line);border-radius:10px;padding:10px;font:13px/1.4 ui-monospace,Consolas,monospace}
+.chart text{fill:var(--mute);font-size:12px;font-family:var(--body)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.step,.rings span{opacity:1;transform:none}}
+</style>
+
+<div class="arena" aria-hidden="true">
+  <i class="rail t"></i><i class="rail b"></i><i class="rail l"></i><i class="rail r"></i>
+  <i class="rivets t"></i><i class="rivets b"></i><i class="glow t"></i><i class="glow b"></i>
+  <img class="csaw a" src="media/saw.svg" alt=""><img class="csaw b" src="media/saw.svg" alt="">
+</div>
+<div class="hud"><div class="brand">DUMMY LAB · КОНТЕНТ</div>
+  <div class="sawcount" id="sawc" title="Сквозная шутка: на каждом слайде ещё одна пила"><img src="media/saw.svg" alt=""><span>× <b id="sawn">1</b></span></div></div>
+
+<main class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide" data-pop="bot" data-line="Это предложение Игорь делал для игровой студии. Листайте стрелкой внизу и включите полный экран.">
+  <div class="wrap">
+    <span class="eyebrow">Предложение по Reels, TikTok и Shorts</span>
+    <div class="coverrow"><img class="bigsaw" src="media/saw.svg" alt=""><h1>Контент<br>для Dummy Lab</h1><div class="spot" style="min-height:0;flex:1 1 300px"></div></div>
+    <p class="lead">Как наши ролики превратятся в вишлисты в Steam.</p>
+    <p>Для студии Strong Monkey Games (игра Dummy Lab), ноябрь 2026. Автор: Игорь Хохлов.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-pop="ceo" data-line="Жми на плашку, и увидишь всю цепочку." data-final="…и мы становимся богатыми.">
+  <div class="wrap">
+    <span class="eyebrow big">О чём это</span>
+    <h2>Мы не рекламируем игру. Мы шутим, а игра играет главную роль</h2>
+    <p class="lead">Ролик не рассказ об игре с шутками по ходу. Это шутка про понятную всем ситуацию, разыгранная персонажами и механикой Dummy Lab. Сейчас покажу, как из неё получается вишлист.</p>
+    <div class="chain" id="chain2">
+      <div class="link"><div class="card hot"><span class="chip">1 · Понятная всем ситуация</span><p>Подписать бумагу не читая, «это безопасно» от начальства, сотрудник месяца. Узнаёт каждый.</p></div></div>
+      <div class="rod step"></div>
+      <div class="link step"><div class="card hot"><span class="chip">2 · Разыграна механикой игры</span><p>Манекен подписал отказ от претензий, и пила тут же его разрубила. Актёры: манекены, пилы, CEO.</p></div></div>
+      <div class="rod step"></div>
+      <div class="link step"><div class="card hot"><span class="chip">3 · Смешно и сразу ясно, что за игра</span><p>Шутка держится на главной механике: понял шутку, понял игру. Ролик досматривают и пересылают.</p></div></div>
+      <div class="rod step"></div>
+      <div class="link step"><div class="card hot"><span class="chip">4 · Вишлист</span><p>Зритель идёт в профиль и добавляет игру в Steam. Ролик выходит сразу в Instagram, TikTok и YouTube Shorts.</p></div></div>
+    </div>
+    <p class="hint blink">Нажмите на плашку или стрелку вперёд.</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-pop="bot" data-line="На каждой ступени кто-то отваливается. Как манекены, только без пил." data-auto="1">
+  <div class="wrap">
+    <span class="eyebrow big">Воронка</span>
+    <h2>Цель не просмотры. Цель: вишлисты</h2>
+    <div class="split">
+      <div class="funnel">
+        <div class="f step" style="width:100%">Ролик показали</div><div class="rod step"></div>
+        <div class="f step" style="width:88%">Досмотрели</div><div class="rod step"></div>
+        <div class="f step" style="width:72%">Отправили другу или прокомментировали</div><div class="rod step"></div>
+        <div class="f step" style="width:56%">Зашли в профиль</div><div class="rod step"></div>
+        <div class="f step" style="width:42%">Перешли в Steam</div><div class="rod step"></div>
+        <div class="f step" style="width:30%">Вишлист</div>
+      </div>
+      <div class="card step">
+        <div class="num">≈ 6,5</div><p>вишлиста на 1000 просмотров у R.E.P.O. (оценка по коротким роликам).</p>
+        <div class="num">0 → ~50 000</div><p>вишлистов за месяц у halfbrain после открытия страницы в Steam.</p>
+        <p class="src">Источники: <a href="https://gamemarketinggenie.com/blog/short-form-video-marketing-for-games-and-what-converts/" target="_blank" rel="noopener">Game Marketing Genie</a>, ролики <a href="https://www.instagram.com/halfbraindev/" target="_blank" rel="noopener">@halfbraindev</a> (цифры вишлистов они называют в роликах).</p>
+      </div>
+      <div></div><div class="spot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-pop="ceo" data-line="Сначала ролик видят несколько сотен человек. Жмите стрелку, покажу, что дальше." data-final="То есть первые секунды стоят дороже моей второй рубашки.">
+  <div class="wrap">
+    <span class="eyebrow big">Как алгоритм раздаёт охват</span>
+    <h2>Ролик растёт волнами, а не сразу на миллион</h2>
+    <div class="split">
+      <ul class="saws">
+        <li class="step in" data-ring="0">Ролик выходит, и платформа показывает его <b>пробной группе</b>: несколько сотен человек.</li>
+        <li class="step">Она смотрит, что они сделали: <b>досмотрели или пролистали</b>, пересмотрели, отправили другу, написали коммент, сохранили, подписались.</li>
+        <li class="step" data-ring="1">Если реакция выше, чем у других роликов сейчас, ролик получает <b>следующую волну</b>, в 5–10 раз больше. Если ниже, показ гаснет.</li>
+        <li class="step" data-ring="2"><b>Отправки в личку и пересмотры</b> весят больше лайков: это сигнал «ролик стоит показать».</li>
+        <li class="step" data-ring="3">Поэтому <b>первые 2 секунды</b> решают, будет ли вторая волна.</li>
+      </ul>
+      <div class="rings" aria-hidden="true">
+        <span class="in" style="width:80px;height:80px">300</span>
+        <span style="width:150px;height:150px">3 000</span>
+        <span style="width:220px;height:220px">30 000</span>
+        <span style="width:290px;height:290px">300 000</span>
+      </div>
+    </div>
+    <p class="hint blink">Стрелка вперёд открывает следующий шаг.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-pop="bot" data-line="Я тоже всё это посмотрела. Дважды. Ради науки.">
+  <div class="wrap">
+    <span class="eyebrow big">Что я изучил</span>
+    <h2>Разобрал тех, кто сейчас на слуху, и аккаунты, которые вы прислали</h2>
+    <p class="lead">Скачал ролики, расшифровал речь, разобрал по кадрам. Дальше по одному слайду на каждого и сводная таблица в конце.</p>
+    <div class="grid g3">
+      <div class="card"><span class="chip">Аккаунт</span><b>halfbraindev</b><span class="mute">кооп про пиратов, 55 тыс. подписчиков, до 2,7 млн</span></div>
+      <div class="card"><span class="chip">Аккаунт</span><b>baqudevelopment</b><span class="mute">DataCenter Tycoon, 1,5 тыс. подписчиков, до 48,6 тыс. лайков</span></div>
+      <div class="card"><span class="chip">Игра</span><b>R.E.P.O.</b><span class="mute">анонс от маскота, 3,3 млн</span></div>
+    </div>
+    <p class="mute">Плюс коротко: Megabonk, Ball x Pit, Peak, Content Warning.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-pop="ceo" data-line="2,7 миллиона. Я бы купил себе вторую рубашку.">
+  <div class="wrap">
+    <span class="eyebrow big">halfbraindev · лучший ролик</span>
+    <h2>«Day 4»: 2,7 млн просмотров</h2>
+    <div class="split">
+      <div class="card"><video class="ref" src="media/ref_hb_day4.mp4" controls preload="metadata" playsinline aria-label="Ролик halfbraindev Day 4"></video>
+        <p class="src"><a href="https://www.instagram.com/reel/Dd1-YSTK57Q/" target="_blank" rel="noopener">instagram.com/reel/Dd1-YSTK57Q</a></p></div>
+      <div class="card">
+        <div class="grid g3" style="gap:10px"><div><div class="num">203K</div><span class="mute">лайков</span></div><div><div class="num">1,3K</div><span class="mute">комментов</span></div><div><div class="num">274K</div><span class="mute">отправок</span></div></div>
+        <ul class="saws">
+          <li><b>Хук:</b> «День 4 разработки сомалийской пиратской игры, пока ООН не забанила меня в соцсетях».</li>
+          <li><b>Мем-вставки почти на каждую фразу:</b> качок яростно печатает, экраны бана, «цензурная» пикселизация на одежде. Шутка в кадре дублирует шутку в голосе.</li>
+          <li><b>«В прошлый раз мы добавили…»</b> и <b>фичи скороговоркой</b>, по секунде на кадр.</li>
+          <li><b>Вопрос в конце:</b> «что добавить дальше?»</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-pop="bot" data-side="right" data-line="Ползунок лба. В каждом выпуске. Это и есть любовь.">
+  <div class="wrap">
+    <span class="eyebrow big">halfbraindev · шутки через все ролики</span>
+    <h2>Один шаблон, новая угроза каждый день</h2>
+    <div class="card hot" style="margin-bottom:14px">
+      <p><b>Как устроен каждый ролик.</b> Первая фраза всегда одна и та же: <b>«День N разработки нашей игры, пока не…»</b>, а в конце каждый раз новая выдуманная беда, которая вот-вот закроет игру. Например: «День 4, пока ООН не забанила меня в соцсетях». Дальше обычный показ того, что добавили за день.</p>
+      <p><b>Зачем так.</b> Начало знакомо, его узнают за секунду и не листают дальше. Конец каждый раз новый, это и есть шутка, и её ждут. Нам не нужно каждый раз придумывать ролик с нуля: шаблон один, меняется только шутка.</p>
+      <p class="mute">В таблице: какой была «беда» в каждом выпуске и сколько он набрал.</p>
+    </div>
+    <div class="split" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+      <div class="card tbl" style="overflow:visible"><table style="width:100%;min-width:0">
+        <tr><th>День</th><th>«…пока не…»</th><th>Просмотры</th></tr>
+        <tr><td>3</td><td>девушка не узнала, что я уволился</td><td class="n">209K</td></tr>
+        <tr><td>4</td><td>ООН не забанила меня в соцсетях</td><td class="n">2,7M</td></tr>
+        <tr><td>5</td><td>Сомали не подала в суд за кражу идеи</td><td class="n">635K</td></tr>
+        <tr><td>8</td><td>работодатель не проверил мою биографию</td><td class="n">476K</td></tr>
+        <tr><td>9</td><td>Patreon опять не счёл логотип разжиганием</td><td class="n">340K</td></tr>
+        <tr><td>10</td><td>психотерапевт не велел потрогать траву</td><td class="n">612K</td></tr>
+        <tr><td>11</td><td>шестилетка не склонировал нас в Roblox</td><td class="n">602K</td></tr>
+        <tr><td>12</td><td>нас не забанили в Steam</td><td class="n">717K</td></tr>
+        <tr><td>13</td><td>тёща не отменила свадьбу</td><td class="n">374K</td></tr>
+        <tr><td>14</td><td>у Сомали не стало больше подписчиков, чем у нас</td><td class="n">1,1M</td></tr>
+        <tr><td>15</td><td>я не поставил деньги донатеров на красное</td><td class="n">790K</td></tr>
+        <tr><td>16</td><td>Instagram опять не понял свои же правила</td><td class="n">328K</td></tr>
+      </table></div>
+      <div class="card">
+        <h3 class="yellow">Сквозная шутка</h3>
+        <p>Каждый выпуск: «в прошлый раз мы добавили X <b>и ползунки размера лба</b>». Зрители ждут эту фразу и ярко на неё реагируют.</p>
+        <div class="ig"><i class="av"></i><div><b>itswildtrack</b>The higher the rank the bigger the forehead<span class="tr">«Чем выше звание, тем больше лоб»</span><span class="likes">79 504 отметки «Нравится»</span></div></div>
+        <div class="ig"><i class="av"></i><div><b>hechttle</b>Add an iq slider and cap it at 80<span class="tr">«Добавьте ползунок IQ с максимумом 80»</span><span class="likes">44 333 · 107 ответов</span></div></div>
+        <div class="ig"><i class="av"></i><div><b>therealsenseipanda</b>Add a Learing Center for Skill tree development<span class="tr">«Сделайте центр обучения для дерева навыков». Сделали, ролик набрал 717K</span><span class="likes">6 800 отметок «Нравится»</span></div></div>
+        <p class="src">Комментарии под <a href="https://www.instagram.com/reel/Dd1-YSTK57Q/" target="_blank" rel="noopener">Day 4</a>, текст и лайки как на момент разбора.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-pop="ceo" data-line="Мы будем шутить про манекенов. Им не обидно.">
+  <div class="wrap">
+    <span class="eyebrow big">halfbraindev · рост и промахи</span>
+    <h2>Самый просматриваемый ролик вышел, когда страницы в Steam ещё не было</h2>
+    <div class="split" style="grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)">
+      <div class="grid">
+        <div class="card bad"><b>Промах 1.</b> Ролик с максимумом просмотров вышел, когда страницы в Steam ещё не было. Люди спрашивали, где игра в Steam, а перейти было некуда.
+          <div class="ig"><i class="av"></i><div><b>panos.voli</b>When on steam?<span class="tr">«Когда в Steam?»</span><span class="likes">3 отметки «Нравится» · 1 ответ</span></div></div>
+          <div class="ig"><i class="av"></i><div><b>die_rappertomate</b>Where's the steam demo?<span class="tr">«Где демо в Steam?»</span><span class="likes">2 отметки «Нравится» · 12 ответов</span></div></div>
+          <div class="ig"><i class="av"></i><div><b>johnnxxts</b>Where can I play this when it's out? 😂<span class="tr">«Где в это поиграть, когда выйдет?»</span><span class="likes">2 отметки «Нравится» · 1 ответ</span></div></div>
+          <p class="src">Лайков у таких вопросов мало, зато их много: только в первой сотне комментариев их пять, и на один пришло 12 ответов. Каждый такой человек мог стать вишлистом, но ссылки не было.</p></div>
+        <div class="card bad"><b>Промах 2.</b> Юмор на этнических стереотипах. Охват есть, но Patreon их выгнал, риск блокировок постоянный.</div>
+        <div class="card hot"><b>Но даже бан они обыграли.</b> Следующий выпуск начался словами «…пока Patreon опять не решил, что наш логотип разжигает ненависть». Любой инцидент вокруг игры мы тоже превращаем в смешной контент-повод.</div>
+      </div>
+      <div class="grid" style="align-content:start">
+      <div class="card">
+        <svg class="chart" viewBox="0 0 520 240" width="100%" role="img" aria-label="Вишлисты halfbrain по датам">
+          <line x1="30" y1="200" x2="510" y2="200" stroke="#3a3e4d"/>
+          <rect x="80" y="40" width="20" height="160" fill="#ff4d5e" opacity=".85"/><text x="60" y="30">2,7 млн, Day 4</text>
+          <polyline fill="none" stroke="#ffc21a" stroke-width="4" points="40,200 230,200 250,170 290,140 490,50"/>
+          <circle cx="230" cy="200" r="6" fill="#4ade80"/><text x="190" y="222">Steam открыт, 16.10</text>
+          <circle cx="250" cy="170" r="5" fill="#ffc21a"/><text x="258" y="172">10 000</text>
+          <circle cx="290" cy="140" r="5" fill="#ffc21a"/><text x="298" y="142">20 000</text>
+          <circle cx="490" cy="50" r="6" fill="#ffc21a"/><text x="400" y="40">~50 000, 18.11</text>
+          <text x="30" y="222">22.09</text>
+        </svg>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-pop="bot" data-line="Шпион! Я так и знала, что в этом бизнесе все шпионы.">
+  <div class="wrap">
+    <span class="eyebrow big">baqudevelopment · DataCenter Tycoon</span>
+    <h2>48,6 тыс. лайков при 1,5 тыс. подписчиков</h2>
+    <div class="grid g2">
+      <div class="card hot">
+        <video class="ref" src="media/ref_baqu_dc.mp4" controls preload="metadata" playsinline aria-label="Ролик про дата-центр"></video>
+        <p><b>Питч «с нуля до безумия» за 22 секунды:</b> «вы с друзьями держите дата-центр: одна стойка, один дизельный генератор, и никто не понимает, что делает… а в конце вы на ядерном реакторе». Вся игра за один ролик плюс горячая тема ИИ.</p>
+        <p class="src"><a href="https://www.instagram.com/reel/Df4_gF1BXeJ/" target="_blank" rel="noopener">instagram.com/reel/Df4_gF1BXeJ</a> · 238 комментариев</p>
+      </div>
+      <div class="card">
+        <video class="ref" src="media/ref_baqu_spy.mp4" controls preload="metadata" playsinline aria-label="Ролик про шпиона"></video>
+        <p><b>Шутка на реальную новость:</b> «добавляю шпионку, чтобы CEO компании Envidia (пародия на Nvidia) клюнул и скинул цены на видеокарты… это тупо, так что не добавляю, но демо уже в Steam». Антишутка с готовым интерфейсом.</p>
+        <p class="src"><a href="https://www.instagram.com/reel/Dfm_33eqntv/" target="_blank" rel="noopener">instagram.com/reel/Dfm_33eqntv</a> · 3,9 тыс. лайков. Ранние 25 роликов аккаунта, уроки по Unreal: 2–155 лайков.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-pop="ceo" data-line="Маскот, который продаёт игру? Обожаю, когда работают другие.">
+  <div class="wrap">
+    <span class="eyebrow big">R.E.P.O. и другие</span>
+    <h2>Персонаж объясняет всю игру за 15 секунд</h2>
+    <div class="split">
+      <div class="card"><video class="ref" src="media/ref_repo.mp4" controls preload="metadata" playsinline aria-label="Анонс R.E.P.O."></video>
+        <p class="src"><a href="https://www.tiktok.com/@semiwork/video/7468357378316979489" target="_blank" rel="noopener">tiktok.com/@semiwork</a> · 3,3 млн просмотров, 392 тыс. лайков</p></div>
+      <div class="card">
+        <ul class="saws">
+          <li>Маскот-робот говорит «Hello gamers!» и по слову на кадр объясняет игру: <b>найди, вынеси, заработай, работай в команде</b>.</li>
+          <li>Потом резкий перелом: тишина, «прячься от монстров», паника и крики.</li>
+          <li>До этого тот же аккаунт месяцами выкладывал случайные клипы другой игры: <b>1–3 тыс.</b> Разница: персонаж и чёткий питч.</li>
+        </ul>
+        <p class="mute"><b>Смотрели коротко:</b> Megabonk (соло-разработчик, шортсы с прогрессом и идеями подписчиков: берём участие зрителей), Ball x Pit (мультик-объяснение и сравнение с Balatro), Peak и Content Warning (кооп-хиты, выросли на стримерах). Остальное не наш формат.</p>
+        <p class="src">Ролики приведены только для внутреннего разбора, права принадлежат авторам, ссылки на оригиналы под каждым.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10b -->
+<section class="slide" data-pop="ceo" data-line="Манекен в замедленной съёмке? Это искусство. Дорогое искусство.">
+  <div class="wrap">
+    <span class="eyebrow big">Eye candy</span>
+    <h2>По тем же хэштегам нашёл ролики, которые смотрят по кругу</h2>
+    <div class="split">
+      <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="card"><video class="ref" src="media/ref_slap.mp4" controls preload="metadata" playsinline aria-label="Пощёчина с физикой"></video><b>«Пощёчина, но с физикой»</b><span class="mute">21 млн, 6 секунд</span><p class="src"><a href="https://www.youtube.com/watch?v=--lQFq7XYYA" target="_blank" rel="noopener">youtube.com/watch?v=--lQFq7XYYA</a></p></div>
+        <div class="card"><video class="ref" src="media/ref_m16.mp4" controls preload="metadata" playsinline aria-label="Перезарядка M16"></video><b>Бесконечная перезарядка M16</b><span class="mute">3 млн, 22 секунды</span><p class="src"><a href="https://www.youtube.com/watch?v=lcVq-ilk_QI" target="_blank" rel="noopener">youtube.com/watch?v=lcVq-ilk_QI</a></p></div>
+      </div>
+      <div class="card hot">
+        <h3 class="yellow">Что из этого можно сделать</h3>
+        <p>Это не продвижение игр, а «приятное для глаз» видео: короткое, без слов, его пересматривают ради самого действия. Пересмотр сильнее всего двигает ролик в рекомендациях.</p>
+        <ul class="saws">
+          <li><b>Манекен в максимальном реализме:</b> замедленная съёмка, как пила разрезает его, болты и стружка разлетаются крупным планом.</li>
+          <li><b>Петля 5–8 секунд</b>, конец переходит в начало.</li>
+          <li>Подпись одной строкой и ссылка на игру в профиле.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-pop="bot" data-line="Сводка. Люблю таблицы, в них никого не пилят.">
+  <div class="wrap">
+    <span class="eyebrow big">Сводка</span>
+    <h2>Что берём у каждого</h2>
+    <div class="tbl"><table>
+      <tr><th>Кто</th><th>Лучший результат</th><th>Механика</th><th>Берём для Dummy Lab</th></tr>
+      <tr><td>halfbraindev</td><td class="n">2,7 млн</td><td>серия, сквозная шутка, комменты</td><td>серийная рамка и ответы на комменты</td></tr>
+      <tr><td>baqudevelopment</td><td class="n">48,6K лайков</td><td>питч «с нуля до безумия», новости</td><td>питч всей игры за 20 секунд, шутки на инфоповоды</td></tr>
+      <tr><td>R.E.P.O.</td><td class="n">3,3 млн</td><td>маскот объясняет игру</td><td>CEO и ассистент как лица роликов</td></tr>
+      <tr><td>Megabonk</td><td class="n">80K вишлистов</td><td>идеи зрителей в игре</td><td>«вы предложили, мы испытали»</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-pop="ceo" data-line="Ошибки? У нас их нет. Есть незапланированные инциденты.">
+  <div class="wrap">
+    <span class="eyebrow big">Ошибки, которые мы не повторим</span>
+    <h2>Чужие промахи бесплатно</h2>
+    <ul class="saws lead">
+      <li>Хайп раньше страницы в Steam (halfbrain: 2,7 млн в пустоту).</li>
+      <li>Обычный трейлер «Wishlist now»: у похожих кооп-трейлеров на YouTube от 100 до 12 тыс. просмотров.</li>
+      <li>Контент для разработчиков вместо игры для игроков (ранние уроки baqu: 2–155 лайков).</li>
+      <li>Случайные клипы без персонажа и рамки (semiwork до R.E.P.O.: 1–3 тыс.).</li>
+      <li>Юмор, за который банят.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-pop="bot" data-line="У нас готовый сериал. Осталось снимать.">
+  <div class="wrap">
+    <span class="eyebrow big">Чем сильна Dummy Lab</span>
+    <h2>У игры уже есть всё для сериала</h2>
+    <div class="split">
+      <div class="card hot"><video src="media/chaos.mp4" autoplay muted loop playsinline aria-label="Хаос в Dummy Lab"></video><h3 class="yellow">Хаос и масштаб</h3><p>От одной пилы до 264 манекенов в болты. Яркая картинка, которую хочется пересматривать.</p></div>
+      <div class="grid">
+        <div class="card"><h3 class="yellow">Сатира</h3><p>Корпорация и CEO, который тайно хочет поработить человечество манекенами.</p></div>
+        <div class="card"><h3 class="yellow">Инциденты</h3><p>Игра сама называет раунды «инцидентами». Готовая рамка для серии.</p></div>
+        <div class="card"><h3 class="yellow">Персонажи</h3><p>Улыбчивый злодей CEO и наивная папка-ассистент, которая догадывается последней.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-pop="ceo" data-line="Не три идеи. Три конвейера. Конвейеры я обожаю.">
+  <div class="wrap">
+    <span class="eyebrow big">Три направления</span>
+    <h2>Не 3 идеи, а 3 конвейера идей</h2>
+    <div class="grid g3">
+      <div class="card hot"><span class="chip">Конвейер 1</span><h3>Форматы-серии</h3><p>Четыре формата, каждый даёт ролики бесконечно: меняется только начинка.</p></div>
+      <div class="card hot"><span class="chip">Конвейер 2</span><h3>Разовые приколы</h3><p>Отдельные смешные ситуации и тренды недели на нашем материале.</p></div>
+      <div class="card hot"><span class="chip">Конвейер 3</span><h3>Ответы зрителям</h3><p>Зрители придумывают в комментах, мы делаем. Идеи не кончаются, пока есть зрители.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-pop="bot" data-line="Инцидент номер один. Ущерб людям: ноль. Пока что.">
+  <div class="wrap">
+    <span class="eyebrow big">Конвейер 1 · форматы-серии</span>
+    <h2>Четыре формата, которые не кончаются</h2>
+    <div class="grid g2">
+      <div class="card"><h3 class="yellow">INCIDENT REPORT #N</h3><p>Служебный отчёт об очередной катастрофе в лаборатории. Номер растёт, у зрителя ощущение сериала.</p>
+        <ul class="saws"><li>#1 CEO «чуть-чуть подкрутил настройки», и вместо одной пилы их сто.</li><li>#2 Кто-то вставил в пилу процессор, и она начала сама выбирать жертв.</li><li>#3 Манекены создали профсоюз и выдвинули требования. Ответ компании: пила.</li></ul>
+        <p class="mute">Повтор: в начале каждого выпуска висит табличка «Дней без происшествий: 0», и её каждый раз сбрасывают по-новому.</p></div>
+      <div class="card"><h3 class="yellow">Head of Dummy Safety</h3><p>Начальник по безопасности каждый выпуск вводит новую меру защиты, а механика игры её тут же ломает. Внизу счётчик «Спасено: 0».</p>
+        <ul class="saws"><li>День 3: повесил знаки «Осторожно, пила». Пилы порезали знаки вместе с манекенами.</li><li>День 7: выдал манекенам каски. Каски разлетелись вместе с болтами.</li><li>День 12: учебная эвакуация. Манекены дружно эвакуировались прямо в пилы.</li></ul></div>
+      <div class="card"><h3 class="yellow">Что будет, если…</h3><p>Каждый выпуск один абсурдный апгрейд из игры на максимум. Разнообразие даёт сама игра: модификаторов и пил десятки.</p>
+        <ul class="saws"><li>Что будет, если дать пиле магнит?</li><li>1 пила против 1000 манекенов.</li><li>Все модификаторы сразу.</li></ul>
+        <p class="mute">Петля: последний кадр совпадает с первым (снова спокойная арена), поэтому ролик незаметно начинается заново и его досматривают второй раз.</p></div>
+      <div class="card"><h3 class="yellow">Вы предложили, мы испытали</h3><p>Скрин коммента в кадре, и мы делаем это в игре. Технари раз в 1–2 недели добавляют мелочь из комментов.</p>
+        <ul class="saws"><li>«Дайте манекенам щиты». Щиты держались ровно 2 секунды.</li><li>«Пусть CEO сам зайдёт на арену». Заходит.</li></ul>
+        <p class="mute">У halfbrain такой ролик набрал 641 тыс.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-pop="ceo" data-line="Он подписал. Всё по закону.">
+  <div class="wrap">
+    <span class="eyebrow big">Конвейер 2 · разовые приколы</span>
+    <h2>Банк идей и первый пилот</h2>
+    <div class="split">
+      <div class="card"><video class="ref" src="media/waiver.mp4" controls playsinline preload="metadata" aria-label="Пилот «Отказ от претензий»"></video><p class="src">Пилот «Отказ от претензий», готовый ролик. Включите звук.</p></div>
+      <ul class="saws">
+        <li><b>Отказ от претензий.</b> Манекен подписывает «не судиться за пилы, ещё пилы и большую пилу». Поставил подпись, и пила сразу. CEO: «Мы абсолютно законопослушная компания».</li>
+        <li><b>Сотрудник месяца.</b> Фото на доске почёта, рядом пила.</li>
+        <li><b>«Это безопасно», говорит CEO.</b> Хаос на заднем плане.</li>
+        <li><b>Тренды недели</b> на нашем материале: держим руку на пульсе.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-pop="bot" data-line="Раньше сверху была каша. Теперь там смысл!">
+  <div class="wrap">
+    <span class="eyebrow big">Горизонтальная игра в вертикальном ролике</span>
+    <h2>На собеседовании мы обсуждали, как сложно адаптировать горизонтальную игру под вертикаль. Мои предложения:</h2>
+    <div class="grid g5">
+      <div class="card bad"><video src="media/v1_blur.mp4" autoplay muted loop playsinline></video><b>Сейчас: размытие</b><span class="mute">полоска игры, сверху и снизу каша</span></div>
+      <div class="card"><video src="media/v2_track.mp4" autoplay muted loop playsinline></video><b>Кроп с «оператором»</b><span class="mute">окно едет за действием</span></div>
+      <div class="card"><video src="media/v3_sandwich.mp4" autoplay muted loop playsinline></video><b>Бутерброд</b><span class="mute">общий план сверху, крупный снизу</span></div>
+      <div class="card"><div style="position:relative"><video src="media/v4_fill.mp4" autoplay muted loop playsinline></video><div style="position:absolute;top:5%;left:0;right:0;text-align:center;font-family:var(--display);color:var(--yellow);font-size:clamp(14px,1.7vw,20px)">DUMMIES 264<br><span style="color:#fff">SAVED 0</span></div>
+        <img src="media/ceo.png" alt="" style="position:absolute;left:2%;bottom:0;height:30%">
+        <span style="position:absolute;left:3%;bottom:44%;max-width:46%;background:#373a47;border-radius:8px;padding:3px 6px;font-size:11px;line-height:1.2">Это безопасно!</span>
+        <span style="position:absolute;right:3%;bottom:31%;max-width:46%;background:#373a47;border-radius:8px;padding:3px 6px;font-size:11px;line-height:1.2;text-align:right">Сэр, их уже 264…</span></div><b>Пустота работает</b><span class="mute">счётчик, CEO и ассистент комментируют вместо каши</span></div>
+      <div class="card"><video src="media/v5_ui.mp4" autoplay muted loop playsinline></video><b>Экраны интерфейса</b><span class="mute">апгрейды и пила на весь кадр</span></div>
+    </div>
+    <p><b class="yellow">Лучший вариант:</b> скрытый вертикальный режим записи в билде (окно 9:16, камера ближе и следит за пилой). Для разработчиков это примерно день работы, и все ролики сразу нативные.</p>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-pop="ceo" data-line="Публиковать каждые два дня? Я бы публиковал каждый час.">
+  <div class="wrap">
+    <span class="eyebrow big">План на первый месяц</span>
+    <h2>Ролик каждые 2 дня, около 15 в месяц</h2>
+    <div class="split">
+      <ul class="saws">
+        <li><b>Почему часто:</b> halfbrain выкладывали так же и нашли формулу на 4-м ролике. Чем чаще, тем быстрее понимаем, что работает, и тем быстрее игру узнают.</li>
+        <li><b>Один ролик, одно содержание, разные хуки в начале.</b> Тестируем первые 2 секунды, побеждает лучший.</li>
+        <li><b>Пробные Reels:</b> функция Instagram, при которой ролик показывают сначала только тем, кто не подписан. Проверяем хук на новой аудитории, не засоряя профиль.</li>
+        <li><b>Меряем вишлисты</b> на 1000 просмотров через UTM-ссылки Steam, у каждой площадки своя метка.</li>
+        <li><b>Один ролик, три площадки:</b> Instagram, TikTok, YouTube Shorts. Аудитории разные, работа одна.</li>
+      </ul>
+      <div class="card">
+        <span class="chip">Для примера</span>
+        <div class="grid g4" style="gap:10px;font-size:14px">
+          <div><b class="yellow">Неделя 1</b><br>Инцидент #1<br>Отказ от претензий<br>Что будет, если…<br>Питч от CEO</div>
+          <div><b class="yellow">Неделя 2</b><br>Инцидент #2<br>Ответ на коммент<br>Тренд недели<br>Сотрудник месяца</div>
+          <div><b class="yellow">Неделя 3</b><br>Удваиваем то, что выстрелило</div>
+          <div><b class="yellow">Неделя 4</b><br>Серия-победитель и новые пробы</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-pop="bot" data-line="Средние стримеры как манекены: их много, и они всегда рядом.">
+  <div class="wrap">
+    <span class="eyebrow big">Стримеры</span>
+    <h2>Один крупный стример или много средних? Предлагаю средних</h2>
+    <div class="grid g2">
+      <div class="card"><h3>Один крупный</h3><p>Один большой выстрел. Если игра не зайдёт его аудитории, бюджет ушёл.</p>
+        <p class="src"><a href="https://www.youtube.com/channel/UCxfr3b8IuHSzu22UHnAvHWg" target="_blank" rel="noopener">MoistCr1TiKaL Gaming</a> 1,15 млн · <a href="https://www.youtube.com/channel/UC5rz_m2sWRnpG--KyWHsQTg" target="_blank" rel="noopener">Bastian</a> 885 тыс. · <a href="https://www.youtube.com/channel/UCZ794guEEqxS7Pyr-QT1PGQ" target="_blank" rel="noopener">Waligug</a> 879 тыс.</p></div>
+      <div class="card hot"><h3>Много средних</h3><p>Много попаданий в профильную аудиторию, дешевле, а их записи станут материалом для наших Reels.</p>
+        <p class="src">Исследование Беркли: платные стримы в среднем не окупаются, лучше результат у нишевых игр с преданной аудиторией (<a href="https://sics.haas.berkeley.edu/pdf_2022/paper_hm.pdf" target="_blank" rel="noopener">PDF</a>). Stream Hatchet: ставка только на топов даёт высокий разброс (<a href="https://streamhatchet.com/?p=21932" target="_blank" rel="noopener">статья</a>).</p></div>
+    </div>
+    <div class="card">
+      <div id="streamers" class="grid g4" style="gap:8px;font-size:14px"></div>
+      <button class="btn" id="dump" style="align-self:flex-start">Собрать всех средних в чан</button>
+      <div class="vatbox"><img class="vs l" src="media/saw.svg" alt=""><img class="vs r" src="media/saw.svg" alt=""><div class="vat" id="vat" aria-hidden="true"></div></div>
+      <textarea class="copyout" id="copyout" hidden readonly aria-label="Ссылки на каналы"></textarea>
+    </div>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-pop="ceo" data-line="Если что-то случится, я пришлю вам его геопозицию в Telegram.">
+  <div class="wrap">
+    <span class="eyebrow big">Как мы работаем</span>
+    <h2>Чем больше доверите, тем меньше вашего времени</h2>
+    <div class="card slider">
+      <input type="range" id="deleg" min="0" max="3" step="1" value="0" aria-label="Уровень делегирования">
+      <div class="steps4" id="steps">
+        <div><b>Скрины</b>вы присылаете статистику</div>
+        <div><b>Статистика</b>доступ только к ней</div>
+        <div><b>Билд игры</b>снимаю нужные кадры сам</div>
+        <div><b>Публикация</b>доступ к рабочему аккаунту игры</div>
+      </div>
+      <div class="meter"><i id="meter"></i></div>
+      <p id="delegTxt" class="lead"></p>
+    </div>
+    <p class="mute">Опыт: полный доступ к пабликам и профилям брендов во ВКонтакте и Instagram: Durex, Context, Reckitt, Илинские лимонады, Tornado Energy. Всё на месте, ничего не угнал.</p>
+  </div>
+</section>
+
+</main>
+
+<div class="pop" id="pop"><img id="popImg" src="media/bot.png" alt=""><div class="bubble"><span class="chip who" id="popWho">АССИСТЕНТ</span><span id="popLine"></span></div></div>
+<div class="floor" aria-hidden="true"></div>
+<button class="fs" id="fs">⛶ На весь экран</button>
+<nav class="nav"><button id="prev" aria-label="Назад">←</button><span class="pg" id="pg">1 / 21</span><button id="next" aria-label="Вперёд">→</button></nav>
+<div class="bar" id="bar"></div>
+
+<script>
+(function(){
+  const S=[...document.querySelectorAll('.slide')], N=S.length; let i=0;
+  const pop=document.getElementById('pop'), popImg=document.getElementById('popImg'), popWho=document.getElementById('popWho'), popLine=document.getElementById('popLine');
+  const line1=()=>S[0].dataset.line;
+  /* персонаж */
+  function setPop(s){const who=s.dataset.pop;if(!who)return;const ceo=who==='ceo';const spot=s.querySelector('.spot');
+    if(spot&&innerWidth>760){spot.appendChild(pop);pop.className='pop inslot';}else{document.body.appendChild(pop);pop.className='pop '+(s.dataset.side||(ceo?'right':'left'));}popImg.src='media/'+who+'.png';popWho.textContent=ceo?'CEO':'АССИСТЕНТ';
+    popLine.textContent=s===S[0]?line1():s.dataset.line;requestAnimationFrame(()=>requestAnimationFrame(()=>pop.classList.add('show')));}
+  /* шаги */
+  const pending=s=>[...s.querySelectorAll('.step:not(.in)')];
+  function reveal(s){const p=pending(s);if(!p.length)return false;
+    if(s.querySelector('#chain2')){p.slice(0,2).forEach(e=>e.classList.add('in'));}else{p[0].classList.add('in');const r=p[0].dataset.ring;if(r)s.querySelectorAll('.rings span')[+r].classList.add('in');}
+    if(!pending(s).length&&s.dataset.final)popLine.textContent=s.dataset.final;return true;}
+  function show(n){
+    i=Math.max(0,Math.min(N-1,n));
+    S.forEach((s,k)=>{s.classList.toggle('on',k===i);s.querySelectorAll('video').forEach(v=>{if(k===i){if(v.autoplay)v.play().catch(()=>{});}else v.pause();});});
+    document.getElementById('pg').textContent=(i+1)+' / '+N;document.getElementById('bar').style.width=((i+1)/N*100)+'%';
+    document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===N-1&&!pending(S[i]).length;
+    const c=document.getElementById('sawc');document.getElementById('sawn').textContent=i+1;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');
+    pop.classList.remove('show');setTimeout(()=>setPop(S[i]),350);
+    s0Type(S[i]);
+    const s=S[i];if(s.dataset.auto){pending(s).forEach((e,k)=>setTimeout(()=>e.classList.add('in'),300+k*260));}
+  }
+  function s0Type(s){const e=s.querySelector('.eyebrow.big');if(!e)return;const t=e.dataset.t||(e.dataset.t=e.textContent);e.textContent='';e.classList.add('typing');let k=0;clearInterval(e._iv);e._iv=setInterval(()=>{e.textContent=t.slice(0,++k);if(k>=t.length){clearInterval(e._iv);setTimeout(()=>e.classList.remove('typing'),900);}},45);}
+  const fwd=()=>{S[i].querySelectorAll('.hint.blink').forEach(h=>h.classList.remove('blink'));if(!reveal(S[i]))show(i+1);};
+  document.getElementById('prev').onclick=()=>show(i-1);
+  document.getElementById('next').onclick=fwd;
+  let lastTap=0;document.querySelector('#chain2').addEventListener('click',e=>{e.stopPropagation();const t=Date.now();if(t-lastTap<500)return;lastTap=t;S[1].querySelectorAll('.hint.blink').forEach(h=>h.classList.remove('blink'));reveal(S[1]);});
+  addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();fwd();}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1);}});
+  let sx=null;addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60){dx<0?fwd():show(i-1);}sx=null;});
+  /* стримеры */
+  const ST=[['Wanderbots','522 тыс.','https://www.youtube.com/channel/UC2wac-sRkNMPSFEnaOHCL3g'],['RoboKast','520 тыс.','https://www.youtube.com/channel/UCh0nhnxAGwpnU5MwImHsdQQ'],['Dex','317 тыс.','https://www.youtube.com/channel/UCz9boSY06_KXeVrAv70qysA'],['Indie Games Hub','290 тыс.','https://www.youtube.com/channel/UCt8CJiye87FMbEwt0npPMuQ'],['Haelian','217 тыс.','https://www.youtube.com/channel/UCSnGGntxMnAM6oDHML2qzaw'],['Idle cub','205 тыс.','https://www.youtube.com/channel/UCDD9T_c6VD6g1yRXPXW5stw'],['Gohjoe','201 тыс.','https://www.youtube.com/channel/UCac9YlOpTLy_wToRb5Bo-DQ'],['Orbital Potato','198 тыс.','https://www.youtube.com/channel/UCL-vy7d_AKub8kO98CEnk9w'],['Sifd','149 тыс.','https://www.youtube.com/channel/UCALBEjFFT3liQ4hUkEEln2A'],['Dr. Incompetent','59 тыс.','https://www.youtube.com/channel/UCh_YjONE-IHFC_3U_uuW8QQ'],['Rizzotto','43 тыс.','https://www.youtube.com/channel/UCnj9gdWri52iIlGi2XmopSQ'],['ben.','43 тыс.','https://www.youtube.com/channel/UCikeeE4AHI0GpbiizWFmhQA'],['Payne Robinson','32 тыс.','https://www.youtube.com/channel/UCHvbLvoUAIj6RrEme8V3lxA'],['Burr','29 тыс.','https://www.youtube.com/channel/UCj4p8a0bGNYoEPmeAmBzTpA'],['VideoGameAngus','27 тыс.','https://www.youtube.com/channel/UCvQt1qq84zEQFWnl73xy9lA']];
+  document.getElementById('streamers').innerHTML=ST.map(s=>'<div><a href="'+s[2]+'" target="_blank" rel="noopener">'+s[0]+'</a> <span class="mute">'+s[1]+'</span></div>').join('');
+  document.getElementById('dump').onclick=()=>{
+    const vat=document.getElementById('vat');vat.innerHTML='';
+    ST.forEach((s,k)=>{const d=document.createElement('span');d.className='drop';d.textContent=s[0];d.style.left=(6+(k*29)%78)+'%';
+      d.style.setProperty('--y',(110+(k%3)*-22)+'px');d.style.setProperty('--r',((k*37)%30-15)+'deg');vat.appendChild(d);setTimeout(()=>d.classList.add('fall'),k*140);});
+    const txt=ST.map(s=>s[0]+' ('+s[1]+'): '+s[2]).join('\n');const out=document.getElementById('copyout');out.value=txt;out.hidden=false;
+    navigator.clipboard.writeText(txt).then(()=>{document.getElementById('dump').textContent='Скопировано в буфер: 15 каналов';}).catch(()=>{out.select();document.getElementById('dump').textContent='Выделено: нажмите Ctrl+C';});
+  };
+  /* делегирование: из серого в зелёный */
+  const D=[['1–2 часа в неделю','Вы делаете скрины статистики и присылаете мне.'],['0 минут','Частичный доступ в Meta Business Suite только к статистике. Анализирую и держу руку на пульсе сам, к вам прихожу только с отчётами и идеями.'],['0 минут на записи','Присылаете билд или проект игры: снимаю нужные кадры сам, без запросов вам.'],['5 минут на ролик','Доступ к рабочему аккаунту игры (аккаунтам, если публикуемся ещё в YouTube и TikTok). Вы смотрите ролик, смеётесь, жмёте «ок», я публикую по расписанию.']];
+  const C=['#6b7186','#7f9a86','#5fbf7e','#4ade80'];
+  const r=document.getElementById('deleg');
+  const upd=()=>{const v=+r.value;document.querySelectorAll('#steps>div').forEach((d,k)=>d.classList.toggle('on',k===v));const m=document.getElementById('meter');m.style.width=(25+v*25)+'%';m.style.background=C[v];
+    document.getElementById('delegTxt').innerHTML='<b class="yellow">Ваше время: '+D[v][0]+'.</b> '+D[v][1];};
+  r.oninput=upd;upd();
+  const fsb=document.getElementById('fs');
+  fsb.onclick=()=>{const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen()).catch(()=>{fsb.textContent='Нажмите F11';});};
+  document.addEventListener('fullscreenchange',()=>{fsb.textContent=document.fullscreenElement?'Выйти из полноэкранного':'⛶ На весь экран';});
+  show(0);
+})();
+</script>
